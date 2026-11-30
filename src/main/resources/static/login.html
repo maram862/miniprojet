@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evently | Welcome back</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#100b14;color:white;font-family:"DM Sans",sans-serif;display:grid;grid-template-columns:1.15fr .85fr}.visual{position:relative;overflow:hidden;padding:55px 8%;background:linear-gradient(90deg,#120c16dd,#24152d88),url('/images/nancy.webp') center/cover}.visual:after{content:"";position:absolute;inset:auto -100px -180px auto;width:380px;height:380px;border-radius:50%;background:#ad7abc55;filter:blur(50px)}.brand{position:relative;z-index:2;font-size:30px;font-weight:800}.brand span{color:#c89ed6}.visual-copy{position:absolute;left:8%;bottom:12%;z-index:2}.visual-copy small{letter-spacing:2px;color:#dbc1e3}.visual-copy h1{font-family:"Playfair Display",serif;font-size:clamp(42px,6vw,72px);line-height:.98;margin:15px 0}.visual-copy h1 span{display:block;color:#c89ed6;font-style:italic}.visual-copy p{max-width:430px;color:#d1c4d6;line-height:1.7}
+.auth{display:grid;place-items:center;padding:35px}.card{width:min(420px,100%)}.card h2{font-family:"Playfair Display",serif;font-size:38px;margin:10px 0}.card>p{color:#aaa0b0;margin:0 0 28px}label{display:block;font-size:12px;color:#cbbfd0;margin:15px 0 8px}input{width:100%;border:1px solid #493653;background:#1b1420;color:white;border-radius:10px;padding:14px;outline:none}input:focus{border-color:#c89ed6}.submit{width:100%;border:0;margin-top:20px;border-radius:10px;background:linear-gradient(135deg,#c49ed2,#85568f);color:white;padding:14px;font-weight:800;cursor:pointer}.signup-link{text-align:center;margin-top:20px;color:#aaa0b0}.signup-link a{color:#d4afe1;font-weight:700;text-decoration:none}#msg{min-height:20px;color:#ff9aa8;font-size:13px}.back{color:#bbaec1;text-decoration:none;font-size:12px}
+@media(max-width:800px){body{grid-template-columns:1fr}.visual{min-height:260px;padding:30px}.visual-copy{bottom:30px}.visual-copy h1{font-size:42px}.visual-copy p{display:none}.auth{padding:45px 22px}.card h2{font-size:32px}}
+</style>
+</head>
+<body>
+<section class="visual"><div class="brand">evently<span>.</span></div><div class="visual-copy"><small>LIVE EXPERIENCES</small><h1>Feel the <span>moment.</span></h1><p>Discover artists, concerts and unforgettable nights made for you.</p></div></section>
+<section class="auth"><div class="card"><a class="back" href="index.html">← Back to events</a><h2>Welcome back</h2><p>Sign in to continue your experience.</p><form id="form"><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" required><label for="password">Password</label><input id="password" type="password" placeholder="Enter your password" required><button class="submit">Sign in ↗</button></form><p id="msg"></p><p class="signup-link">New to Evently? <a href="signup.html">Create an account</a></p></div></section>
+<script>
+form.onsubmit=async e=>{e.preventDefault();msg.textContent="Signing in...";try{const r=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email.value,password:password.value})});const d=await r.json();if(!r.ok)throw Error(d.message||"Login failed");location.href=d.role==="ORGANIZER"?"organizer-dashboard.html":"user-dashboard.html"}catch(err){msg.textContent=err.message}};
+</script>
+</body>
+</html>

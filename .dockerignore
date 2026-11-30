@@ -1,0 +1,7 @@
+target
+.git
+.idea
+.vscode
+.env
+evently-backend.zip
+install-evently.sh

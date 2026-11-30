@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | Evently</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #17111d;
+    font-family: Arial, sans-serif;
+    color: white;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 525px;
+    background: #281e2e;
+    padding: 70px 45px 60px;
+    border-radius: 25px;
+}
+
+h1 {
+    text-align: center;
+    color: #bd75ff;
+    font-size: 40px;
+    margin-bottom: 38px;
+}
+
+input, select {
+    width: 100%;
+    height: 56px;
+    border: none;
+    border-radius: 11px;
+    padding: 0 17px;
+    margin-bottom: 22px;
+    font-size: 16px;
+    background: white;
+    color: #17111d;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #bd75ff;
+}
+
+button {
+    width: 100%;
+    height: 55px;
+    border: none;
+    border-radius: 10px;
+    background: #a944ed;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #9234d5;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message {
+    margin-top: 30px;
+    font-size: 18px;
+    line-height: 1.4;
+    min-height: 25px;
+}
+
+.login-link {
+    margin-top: 18px;
+    font-size: 18px;
+}
+
+.login-link a {
+    color: #bd75ff;
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 45px 25px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Create Account</h1>
+
+    <form id="signupForm">
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Full name"
+            autocomplete="name"
+            required
+        >
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Email address"
+            autocomplete="email"
+            required
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            autocomplete="new-password"
+            minlength="6"
+            required
+        >
+
+        <select id="role" required>
+            <option value="USER">Participant</option>
+            <option value="ORGANIZER">Organizer</option>
+        </select>
+
+        <button type="submit" id="signupButton">
+            Create Account
+        </button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <p class="login-link">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </p>
+
+</div>
+
+<script>
+const signupForm = document.getElementById("signupForm");
+const message = document.getElementById("message");
+const signupButton = document.getElementById("signupButton");
+
+signupForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const role = document.getElementById("role").value;
+
+    message.style.color = "#ff8585";
+
+    if (!name || !email || !password || !role) {
+        message.textContent = "Please fill in all fields.";
+        return;
+    }
+
+    if (password.length < 6) {
+        message.textContent = "Password must have at least 6 characters.";
+        return;
+    }
+
+    const account = {
+        name: name,
+        email: email,
+        password: password,
+        role: role
+    };
+
+    signupButton.disabled = true;
+    signupButton.textContent = "Creating account...";
+    message.textContent = "";
+
+    try {
+        const response = await fetch("/api/auth/signup", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(account)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            message.textContent = data.message || "Registration failed.";
+            return;
+        }
+
+        message.style.color = "#75e6a0";
+        message.textContent = "Account created successfully!";
+
+        setTimeout(function() {
+            if (data.role === "ORGANIZER") {
+                window.location.href = "organizer-dashboard.html";
+            } else {
+                window.location.href = "user-dashboard.html";
+            }
+        }, 800);
+
+    } catch (error) {
+        message.textContent = "Cannot connect to the server. Please try again.";
+    } finally {
+        signupButton.disabled = false;
+        signupButton.textContent = "Create Account";
+    }
+
+});
+</script>
+
+</body>
+</html>

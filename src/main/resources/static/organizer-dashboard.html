@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evently | Organizer Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#120d17;--panel:#1c1423;--panel2:#251a2d;--line:#3a2945;--violet:#c59bd7;--pink:#f0c9f5;--muted:#aaa0b1;--green:#74d6a3}
+*{box-sizing:border-box}body{margin:0;font-family:"DM Sans",sans-serif;background:radial-gradient(circle at 100% 0,#351b40 0,transparent 28%),var(--ink);color:white}
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;padding:28px 20px;border-right:1px solid #ffffff10;background:#130e18cc;backdrop-filter:blur(16px)}
+.brand{font-size:27px;font-weight:800;letter-spacing:-2px}.brand span{color:var(--violet)}
+.role{display:inline-block;margin:25px 0 18px;padding:7px 11px;border:1px solid #b88bc766;border-radius:30px;color:#dab6e8;font-size:11px;text-transform:uppercase;letter-spacing:1.5px}
+.nav{display:grid;gap:8px}.nav button{border:0;background:transparent;color:#bcb2c2;text-align:left;padding:12px 14px;border-radius:10px;cursor:pointer;font:600 13px "DM Sans"}.nav button.active,.nav button:hover{background:#8d609d35;color:white}
+.side-bottom{position:absolute;bottom:24px;left:20px;right:20px}.profile{display:flex;gap:10px;align-items:center;margin-bottom:12px}.avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#d7afe4,#7b4a8a);font-weight:800}.profile p{margin:0;font-size:13px}.profile small{color:var(--muted)}
+.logout{width:100%;border:1px solid var(--line);background:transparent;color:white;border-radius:9px;padding:10px;cursor:pointer}
+main{padding:36px 4.5% 60px}.topbar{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px}.topbar h1{font-family:"Playfair Display",serif;font-size:40px;margin:4px 0}.topbar p{color:var(--muted);margin:0}.site-link{border:1px solid var(--line);color:white;text-decoration:none;padding:11px 16px;border-radius:9px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}.stat{position:relative;overflow:hidden;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid #ffffff10;border-radius:16px;padding:20px}.stat:after{content:"";position:absolute;width:80px;height:80px;border-radius:50%;right:-30px;top:-35px;background:#b17bc655}.stat small{color:var(--muted)}.stat strong{display:block;font-size:30px;margin-top:10px}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,.55fr);gap:18px}.panel{background:var(--panel);border:1px solid #ffffff10;border-radius:18px;padding:22px}.panel h2{font-size:18px;margin:0 0 18px}
+.create-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.create-grid input,.create-grid textarea{width:100%;border:1px solid var(--line);background:#120d17;color:white;border-radius:9px;padding:12px;font:13px "DM Sans";outline:none}.create-grid textarea{grid-column:1/-1;height:82px;resize:vertical}.create-grid input:focus,.create-grid textarea:focus{border-color:var(--violet)}
+.primary{border:0;background:linear-gradient(135deg,#b68bc7,#81508e);color:white;border-radius:9px;padding:12px 17px;font-weight:800;cursor:pointer}.form-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.form-bottom p{color:var(--green);font-size:13px}
+.events{display:grid;gap:10px;margin-top:18px}.event-row{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:12px;border:1px solid #ffffff0d;border-radius:12px;background:#201728}.event-icon{height:54px;border-radius:10px;display:grid;place-items:center;background:url('/images/elissa.jpg') center/cover}.event-row:nth-child(2) .event-icon{background-image:url('/images/nancy.webp')}.event-row:nth-child(3) .event-icon{background-image:url('/images/hamaki.jpg')}.event-row h3{margin:0 0 5px;font-size:14px}.event-row p{margin:0;color:var(--muted);font-size:12px}.progress{width:110px;height:5px;background:#3b3042;border-radius:10px;margin-top:8px;overflow:hidden}.progress i{display:block;height:100%;background:var(--violet)}.row-actions{display:flex;gap:5px}.icon-btn{border:1px solid var(--line);background:#17101d;color:white;border-radius:8px;padding:8px 9px;cursor:pointer}.icon-btn.danger{color:#ff9daf}.icon-btn:hover{border-color:var(--violet)}
+.selected{margin-top:18px}.selected-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.mini{background:#120d17;border-radius:10px;padding:12px}.mini small{color:var(--muted)}.mini strong{display:block;margin-top:5px}
+.booking-list{display:grid;gap:8px;margin-top:12px}.booking{padding:12px;border:1px solid #ffffff0d;border-radius:10px}.booking-head{display:flex;justify-content:space-between;gap:8px}.booking-head strong{font-size:13px}.booking p{margin:6px 0;color:var(--muted);font-size:12px}.booking-actions{display:flex;gap:6px;margin-top:8px}.booking-actions button{font-size:11px;padding:8px}
+.tickets{margin-top:8px;color:#cdbdd4;font-size:11px}.tickets p{margin:5px 0}.tickets button{margin-left:5px}
+@media(max-width:1050px){.shell{grid-template-columns:82px 1fr}.sidebar{padding:24px 12px}.brand{font-size:0}.brand:before{content:"e.";font-size:25px;color:white}.brand span{display:none}.role,.profile div:not(.avatar),.nav button span{display:none}.nav button{text-align:center;font-size:18px}.side-bottom{left:12px;right:12px}.avatar{margin:auto}.logout{font-size:0}.logout:before{content:"↪";font-size:18px}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.shell{display:block}.sidebar{position:relative;height:auto;padding:14px 18px}.brand{display:inline}.brand:before{display:none}.brand{font-size:24px}.brand span{display:inline}.role,.profile,.nav{display:none}.side-bottom{position:absolute;top:10px;right:14px;left:auto}.logout{width:42px}.logout:before{content:"↪"}main{padding:22px 14px}.topbar h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.layout{display:block}.create-grid{grid-template-columns:1fr}.create-grid textarea{grid-column:auto}.event-row{grid-template-columns:48px 1fr}.row-actions{grid-column:1/-1}.selected{margin-top:12px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand">evently<span>.</span></div>
+  <span class="role">Organizer Studio</span>
+  <nav class="nav">
+    <button class="active" onclick="scrollToId('overview')"><span>▦ &nbsp; Overview</span></button>
+    <button onclick="scrollToId('create')"><span>＋ &nbsp; Create event</span></button>
+    <button onclick="scrollToId('events')"><span>◇ &nbsp; My events</span></button>
+  </nav>
+  <div class="side-bottom"><div class="profile"><div class="avatar" id="avatar">O</div><div><p id="nameSide">Organizer</p><small>Event manager</small></div></div><button class="logout" onclick="logout()">Logout</button></div>
+</aside>
+<main>
+<div class="topbar" id="overview"><div><small style="color:#cba8d8">ORGANIZER DASHBOARD</small><h1 id="welcome">Welcome back</h1><p>Design, manage and grow every experience.</p></div><a class="site-link" href="index.html">View public site ↗</a></div>
+<section class="stats">
+  <article class="stat"><small>My events</small><strong id="eventCount">0</strong></article>
+  <article class="stat"><small>Total bookings</small><strong id="bookingCount">0</strong></article>
+  <article class="stat"><small>Tickets reserved</small><strong id="ticketCount">0</strong></article>
+  <article class="stat"><small>Estimated revenue</small><strong id="revenue">0 TND</strong></article>
+</section>
+<div class="layout">
+<section>
+<article class="panel" id="create"><h2>Create a new experience</h2>
+<div class="create-grid"><input id="title" placeholder="Event title"><input id="location" placeholder="City or venue"><input id="eventDate" type="date"><input id="price" type="number" min="0" step="0.01" placeholder="Ticket price (TND)"><input id="capacity" type="number" min="1" placeholder="Capacity"><input id="category" placeholder="Category (Music, Festival...)"><textarea id="description" placeholder="Tell people what makes this event special"></textarea></div>
+<div class="form-bottom"><p id="message"></p><button class="primary" onclick="createEvent()">Publish event ↗</button></div></article>
+<article class="panel" id="events"><h2>My events</h2><div class="events" id="events"></div></article>
+</section>
+<aside>
+<article class="panel"><h2 id="selectedTitle">Select an event</h2><div class="selected-grid" id="stats"></div></article>
+<article class="panel selected"><h2>Booking activity</h2><div class="booking-list" id="bookings"><p style="color:#aaa0b1;font-size:13px">Choose an event to see guests.</p></div></article>
+</aside>
+</div>
+</main>
+</div>
+<script>
+let selected=null;
+async function init(){const r=await fetch("/api/auth/me");if(!r.ok){location.href="login.html";return}const u=await r.json();if(u.role!=="ORGANIZER"){location.href="user-dashboard.html";return}welcome.textContent="Welcome, "+u.name;nameSide.textContent=u.name;avatar.textContent=u.name.charAt(0).toUpperCase();loadEvents()}
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"})}
+async function createEvent(){message.textContent="Publishing...";const data={title:title.value,description:description.value,location:location.value,eventDate:eventDate.value||null,price:Number(price.value),capacity:Number(capacity.value)};if(!data.title||!data.location||!data.eventDate||!capacity.value){message.textContent="Please complete the required fields.";return}const r=await fetch("/api/events",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const d=await r.json();message.textContent=d.message||(r.ok?"Event published":"Error");if(r.ok){document.querySelectorAll("#create input,#create textarea").forEach(v=>v.value="");loadEvents()}}
+async function loadEvents(){
+const r=await fetch("/api/events/organizer/mine");
+if(!r.ok)return;
+const es=await r.json();
+eventCount.textContent=es.length;
+events.innerHTML="";
+let reserved=0,revenue=0;
+es.forEach(e=>{
+reserved+=Number(e.reserved||0);
+revenue+=Number(e.reserved||0)*Number(e.price||0);
+const pct=e.capacity?Math.round(Number(e.reserved||0)/e.capacity*100):0;
+const c=document.createElement("div");
+c.className="event-row";
+c.innerHTML=`<div class="event-icon"></div><div><h3>${esc(e.title)}</h3><p>${esc(e.location)} · ${e.eventDate||"Date TBD"}</p><div class="progress"><i style="width:${pct}%"></i></div></div><div class="row-actions"><button class="icon-btn" title="View">◉</button><button class="icon-btn" title="Edit">✎</button><button class="icon-btn danger" title="Delete">×</button></div>`;
+const b=c.querySelectorAll("button");
+b[0].onclick=()=>selectEvent(e);
+b[1].onclick=()=>editEvent(e);
+b[2].onclick=()=>deleteEvent(e);
+events.appendChild(c);
+});
+ticketCount.textContent=reserved;
+revenue.textContent=revenue.toFixed(0)+" TND";
+loadBookingTotal();
+}
+async function loadBookingTotal(){const es=await(await fetch("/api/events/organizer/mine")).json();let count=0;for(const e of es){const r=await fetch("/api/bookings/event/"+e.id);if(r.ok)count+=(await r.json()).length}bookingCount.textContent=count}
+async function editEvent(e){const nt=prompt("Event title",e.title);if(nt===null)return;const nl=prompt("Location",e.location);if(nl===null)return;const nd=prompt("Event date (YYYY-MM-DD)",e.eventDate||"");if(nd===null)return;const np=prompt("Ticket price",e.price);if(np===null)return;const nc=prompt("Capacity",e.capacity);if(nc===null)return;const r=await fetch("/api/events/"+e.id,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:nt,location:nl,eventDate:nd||null,price:Number(np),capacity:Number(nc),description:e.description||""})});const d=await r.json();alert(d.message||(r.ok?"Event updated":"Update failed"));if(r.ok)loadEvents()}
+async function deleteEvent(e){if(!confirm("Delete "+e.title+"?"))return;const r=await fetch("/api/events/"+e.id,{method:"DELETE"});const d=await r.json();alert(d.message||(r.ok?"Event deleted":"Delete failed"));if(r.ok){loadEvents();bookings.innerHTML='<p style="color:#aaa0b1;font-size:13px">Choose an event to see guests.</p>';stats.innerHTML=""}}
+async function selectEvent(e){selected=e.id;selectedTitle.textContent=e.title;const r=await fetch("/api/events/"+e.id+"/dashboard");const d=await r.json();stats.innerHTML=[["Capacity",d.capacity],["Reserved",d.reserved],["Remaining",d.remaining],["Checked in",d.attendees]].map(x=>`<div class="mini"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join("");const br=await fetch("/api/bookings/event/"+e.id);const bs=await br.json();bookings.innerHTML="";if(!bs.length){bookings.innerHTML='<p style="color:#aaa0b1;font-size:13px">No bookings yet for this event.</p>';return}bs.forEach(b=>{const c=document.createElement("div");c.className="booking";c.innerHTML=`<div class="booking-head"><strong>${esc(b.customerName)}</strong><span>${b.quantity} ticket(s)</span></div><p>${esc(b.email)} · ${Number(b.totalPrice).toFixed(2)} TND</p><div class="booking-actions"><button class="icon-btn" type="button">Tickets</button><button class="icon-btn danger" type="button">Cancel</button></div><div class="tickets"></div>`;const a=c.querySelectorAll("button");a[0].onclick=async()=>{const tr=await fetch("/api/tickets/booking/"+b.id);const ts=await tr.json();c.querySelector(".tickets").innerHTML=ts.map(t=>`<p>${t.checkedIn?"✓":"○"} ${esc(t.token.slice(0,12))}${t.checkedIn?"":" <button data-token=\""+esc(t.token)+"\">Check in</button>"}</p>`).join("");c.querySelectorAll("[data-token]").forEach(btn=>btn.onclick=async()=>{const kr=await fetch("/api/tickets/"+encodeURIComponent(btn.dataset.token)+"/check-in",{method:"POST"});const kd=await kr.json();alert(kd.message||(kr.ok?"Checked in":"Failed"));if(kr.ok)selectEvent(e)})};a[1].onclick=async()=>{if(!confirm("Cancel this booking?"))return;const rr=await fetch("/api/bookings/"+b.id,{method:"DELETE"});if(rr.ok)selectEvent(e)};bookings.appendChild(c)})}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}async function logout(){await fetch("/api/auth/logout",{method:"POST"});location.href="login.html"}init();
+</script>
+</body>
+</html>

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details | Evently</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #17111d;
+            color: #f8f3ff;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 24px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #382a43;
+        }
+
+        .logo {
+            color: #d7a6ff;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        header a {
+            color: #f8f3ff;
+            text-decoration: none;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1100px;
+            margin: 45px auto;
+        }
+
+        .event-card {
+            background: #241a2d;
+            border: 1px solid #493455;
+            border-radius: 22px;
+            padding: 35px;
+            margin-bottom: 30px;
+        }
+
+        .event-label {
+            color: #d7a6ff;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .event-description {
+            color: #c9bbd2;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .event-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            color: #e6d8f0;
+        }
+
+        .event-info span {
+            color: #d7a6ff;
+            font-weight: bold;
+        }
+
+        .booking-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .panel {
+            background: #241a2d;
+            border: 1px solid #493455;
+            border-radius: 22px;
+            padding: 30px;
+        }
+
+        h2 {
+            margin-bottom: 22px;
+            font-size: 24px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            color: #e6d8f0;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #5a4268;
+            border-radius: 10px;
+            background: #17111d;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #d7a6ff;
+        }
+
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 13px 20px;
+            background: #c58be8;
+            color: #21152a;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #ddb6f7;
+            transform: translateY(-1px);
+        }
+
+        .primary-button {
+            width: 100%;
+            margin-top: 24px;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            margin-top: 15px;
+            line-height: 1.5;
+            color: #e6d8f0;
+        }
+
+        .ticket-list {
+            display: grid;
+            gap: 18px;
+        }
+
+        .ticket {
+            background: #f8f0ff;
+            color: #2b1c35;
+            border-radius: 16px;
+            padding: 22px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .ticket h3 {
+            color: #6d398b;
+            margin-bottom: 10px;
+        }
+
+        .ticket p {
+            margin-top: 7px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .ticket-number {
+            font-weight: bold;
+            color: #6d398b;
+        }
+
+        .qr-code {
+            background: white;
+            padding: 8px;
+            border-radius: 8px;
+            min-width: 116px;
+            min-height: 116px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ticket-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .ticket-actions button {
+            flex: 1;
+        }
+
+        .secondary-button {
+            background: #493455;
+            color: white;
+        }
+
+        .secondary-button:hover {
+            background: #60466f;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .empty-message {
+            color: #c9bbd2;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 750px) {
+            .booking-section {
+                grid-template-columns: 1fr;
+            }
+
+            .event-card,
+            .panel {
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .ticket {
+                grid-template-columns: 1fr;
+            }
+
+            .qr-code {
+                justify-self: start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">Evently</div>
+        <a href="index.html">Back to Events</a>
+    </header>
+
+    <main>
+        <section class="event-card">
+            <p class="event-label">Featured Event</p>
+            <h1 id="eventTitle">Event Details</h1>
+            <p class="event-description">
+                Get your ticket and enjoy the event. Each ticket has its own unique QR code.
+                Keep your ticket safe and show it at the entrance.
+            </p>
+
+            <div class="event-info">
+                <p><span>Date:</span> <span id="eventDate">Loading...</span></p>
+                <p><span>Location:</span> <span id="eventLocation">Loading...</span></p>
+                <p><span>Price:</span> <span id="eventPrice">Loading...</span></p>
+            </div>
+        </section>
+
+        <section class="booking-section">
+            <div class="panel">
+                <h2>Book Your Ticket</h2>
+
+                <form id="bookingForm">
+                    <label for="customerName">Full Name</label>
+                    <input
+                        type="text"
+                        id="customerName"
+                        name="customerName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <label for="quantity">Number of Tickets</label>
+                    <input
+                        type="number"
+                        id="quantity"
+                        name="quantity"
+                        min="1"
+                        max="10"
+                        value="1"
+                        required
+                    >
+
+                    <button type="submit" class="primary-button" id="bookButton">
+                        Confirm Booking
+                    </button>
+                </form>
+
+                <p id="bookingMessage" class="message" role="status"></p>
+            </div>
+
+            <div class="panel">
+                <h2>Your Tickets</h2>
+
+                <div id="ticketList" class="ticket-list">
+                    <p class="empty-message">
+                        Your tickets will appear here after you complete a booking.
+                    </p>
+                </div>
+
+                <div id="ticketActions" class="ticket-actions hidden">
+                    <button type="button" id="printButton">Print Tickets</button>
+                    <button type="button" id="downloadButton" class="secondary-button">
+                        Download Details
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const EVENT_ID = Number(new URLSearchParams(window.location.search).get("id"));
+
+        const bookingForm = document.getElementById("bookingForm");
+        const bookingMessage = document.getElementById("bookingMessage");
+        const bookButton = document.getElementById("bookButton");
+        const ticketList = document.getElementById("ticketList");
+        const ticketActions = document.getElementById("ticketActions");
+
+        let currentTickets = [];
+        let currentEvent = null;
+
+        async function initEvent() {
+            if (!EVENT_ID) {
+                bookingMessage.textContent = "No event was selected.";
+                bookButton.disabled = true;
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/events/${EVENT_ID}`);
+                if (!response.ok) throw new Error("Event not found.");
+                currentEvent = await response.json();
+
+                document.getElementById("eventTitle").textContent = currentEvent.title;
+                document.querySelector(".event-description").textContent =
+                    currentEvent.description || "Get your ticket and enjoy the event.";
+                document.getElementById("eventDate").textContent =
+                    currentEvent.eventDate
+                        ? new Date(currentEvent.eventDate).toLocaleDateString("en-GB", {dateStyle:"long"})
+                        : "Date to be announced";
+                document.getElementById("eventLocation").textContent =
+                    currentEvent.location || "Location to be announced";
+                document.getElementById("eventPrice").textContent =
+                    `${Number(currentEvent.price).toFixed(2)} TND`;
+                document.title = `${currentEvent.title} | Evently`;
+
+                const me = await fetch("/api/auth/me");
+                if (me.ok) {
+                    const user = await me.json();
+                    if (user.role === "USER") {
+                        document.getElementById("customerName").value = user.name || "";
+                        document.getElementById("email").value = user.email || "";
+                    }
+                }
+            } catch (error) {
+                bookingMessage.textContent = error.message;
+                bookButton.disabled = true;
+            }
+        }
+
+        bookingForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const customerName = document.getElementById("customerName").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const quantity = Number(document.getElementById("quantity").value);
+
+            if (!customerName || !email || quantity < 1) {
+                bookingMessage.textContent = "Please fill in all fields correctly.";
+                return;
+            }
+
+            bookButton.disabled = true;
+            bookButton.textContent = "Booking...";
+            bookingMessage.textContent = "";
+
+            const me = await fetch("/api/auth/me");
+            if (!me.ok) {
+                window.location.href = "login.html";
+                return;
+            }
+            const user = await me.json();
+            if (user.role !== "USER") {
+                bookingMessage.textContent = "A participant account is required to book.";
+                bookButton.disabled = false;
+                bookButton.textContent = "Confirm Booking";
+                return;
+            }
+
+            const bookingData = { quantity: quantity, eventId: EVENT_ID };
+
+            try {
+                const response = await fetch("/api/bookings", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(bookingData)
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(errorText || "Booking failed.");
+                }
+
+                const booking = await response.json();
+
+                if (!booking.bookingId) {
+                    throw new Error("The booking was created, but its ID was not returned.");
+                }
+
+                bookingMessage.textContent = "Booking successful! Loading your tickets...";
+                await loadTickets(booking.bookingId);
+
+                bookingMessage.textContent = "Booking successful! Your tickets are ready.";
+                bookingForm.reset();
+                document.getElementById("quantity").value = 1;
+
+            } catch (error) {
+                console.error(error);
+                bookingMessage.textContent =
+                    "Could not complete the booking. Make sure the backend is running and try again.";
+            } finally {
+                bookButton.disabled = false;
+                bookButton.textContent = "Confirm Booking";
+            }
+        });
+
+        async function loadTickets(bookingId) {
+            const response = await fetch(
+                `/api/tickets/booking/${bookingId}`
+            );
+
+            if (!response.ok) {
+                throw new Error("Could not load tickets.");
+            }
+
+            const tickets = await response.json();
+            currentTickets = Array.isArray(tickets) ? tickets : [];
+
+            displayTickets(currentTickets);
+        }
+
+        function displayTickets(tickets) {
+            ticketList.innerHTML = "";
+
+            if (!tickets.length) {
+                ticketList.innerHTML = `
+                    <p class="empty-message">
+                        No tickets were found for this booking.
+                    </p>
+                `;
+                ticketActions.classList.add("hidden");
+                return;
+            }
+
+            tickets.forEach((ticket, index) => {
+                const ticketNumber = index + 1;
+                const ticketElement = document.createElement("article");
+                ticketElement.className = "ticket";
+
+                const ticketInfo = document.createElement("div");
+                ticketInfo.innerHTML = `
+                    <h3>Evently Ticket</h3>
+                    <p class="ticket-number">Ticket #${ticketNumber}</p>
+                    <p><strong>Ticket ID:</strong> ${ticket.id}</p>
+                    <p><strong>Status:</strong> ${
+                        ticket.checkedIn ? "Already used" : "Valid"
+                    }</p>
+                `;
+
+                const qrElement = document.createElement("div");
+                qrElement.className = "qr-code";
+
+                ticketElement.appendChild(ticketInfo);
+                ticketElement.appendChild(qrElement);
+                ticketList.appendChild(ticketElement);
+
+                if (typeof QRCode !== "undefined" && ticket.token) {
+                    new QRCode(qrElement, {
+                        text: ticket.token,
+                        width: 100,
+                        height: 100,
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                } else {
+                    qrElement.textContent = "QR unavailable";
+                }
+            });
+
+            ticketActions.classList.remove("hidden");
+        }
+
+        document.getElementById("printButton").addEventListener("click", function () {
+            window.print();
+        });
+
+        document.getElementById("downloadButton").addEventListener("click", function () {
+            if (!currentTickets.length) {
+                return;
+            }
+
+            const ticketText = currentTickets.map((ticket, index) => {
+                return [
+                    "EVENTLY TICKET",
+                    `Ticket Number: ${index + 1}`,
+                    `Ticket ID: ${ticket.id}`,
+                    `QR Token: ${ticket.token}`,
+                    `Status: ${ticket.checkedIn ? "Already used" : "Valid"}`
+                ].join("\n");
+            }).join("\n\n--------------------\n\n");
+
+            const file = new Blob([ticketText], {
+                type: "text/plain;charset=utf-8"
+            });
+            initEvent();
+
+            const url = URL.createObjectURL(file);
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "evently-tickets.txt";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            URL.revokeObjectURL(url);
+        });
+    </script>
+</body>
+</html>

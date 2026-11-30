@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evently | Gestion des réservations</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: #f8f5fa;
+            background: #160f1c;
+        }
+
+        header {
+            padding: 24px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #392a42;
+        }
+
+        .logo {
+            color: #e8b8ff;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        header a {
+            color: #f8f5fa;
+            text-decoration: none;
+        }
+
+        main {
+            width: min(1100px, 90%);
+            margin: 50px auto;
+        }
+
+        .heading {
+            margin-bottom: 28px;
+        }
+
+        .heading h1 {
+            margin: 0 0 10px;
+            font-size: clamp(28px, 4vw, 40px);
+        }
+
+        .heading p {
+            margin: 0;
+            color: #b9a9c2;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .stat-card {
+            padding: 22px;
+            border: 1px solid #4b3557;
+            border-radius: 14px;
+            background: #24182d;
+        }
+
+        .stat-card p {
+            margin: 0 0 12px;
+            color: #b9a9c2;
+            font-size: 14px;
+        }
+
+        .stat-card strong {
+            color: #e8b8ff;
+            font-size: 28px;
+        }
+
+        .search {
+            width: 100%;
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border: 1px solid #4b3557;
+            border-radius: 10px;
+            outline: none;
+            background: #24182d;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .search:focus {
+            border-color: #b77bd8;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid #392a42;
+            border-radius: 16px;
+            background: #211728;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 17px 20px;
+            text-align: left;
+            border-bottom: 1px solid #392a42;
+        }
+
+        th {
+            color: #d9b4ed;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: #2a1d35;
+        }
+
+        td {
+            color: #eee6f2;
+            font-size: 14px;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #2a1d35;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            color: #b9f6d0;
+            background: #18392c;
+            font-size: 12px;
+        }
+
+        .message {
+            padding: 24px;
+            text-align: center;
+            color: #c9b9d2;
+        }
+
+        .error {
+            color: #ffb4b4;
+        }
+
+        .refresh,
+        .export-btn {
+            margin-top: 20px;
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 9px;
+            color: white;
+            background: #8d4eb0;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .refresh:hover,
+        .export-btn:hover {
+            background: #a260c7;
+        }
+
+        .delete-btn {
+            padding: 8px 12px;
+            border: 0;
+            border-radius: 7px;
+            color: white;
+            background: #b83250;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #d94362;
+        }
+
+        footer {
+            padding: 30px 15px;
+            text-align: center;
+            color: #8f7d99;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                margin: 30px auto;
+            }
+
+            header {
+                padding: 20px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">EVENTLY</div>
+        <a href="index.html">← Retour au site</a>
+    </header>
+
+    <main>
+        <section class="heading">
+            <h1>Gestion des réservations</h1>
+            <p>Consultez les réservations enregistrées sur Evently.</p>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Réservations</p>
+                <strong id="bookingCount">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <p>Billets réservés</p>
+                <strong id="ticketCount">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <p>Total des réservations</p>
+                <strong id="revenueTotal">—</strong>
+            </div>
+        </section>
+
+        <input
+            id="searchInput"
+            class="search"
+            type="text"
+            placeholder="Rechercher par nom ou email..."
+            oninput="filterBookings()"
+        >
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>N°</th>
+                        <th>Client</th>
+                        <th>Email</th>
+                        <th>Événement</th>
+                        <th>Billets</th>
+                        <th>Total</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingsTable">
+                    <tr>
+                        <td colspan="9" class="message">
+                            Chargement des réservations...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button type="button" class="export-btn" onclick="exportBookingsCSV()">
+            Exporter CSV
+        </button>
+
+        <button class="refresh" type="button" onclick="loadBookings()">
+            Actualiser
+        </button>
+    </main>
+
+    <footer>Evently — Gestion des événements</footer>
+
+    <script>
+        const table = document.getElementById("bookingsTable");
+        const count = document.getElementById("bookingCount");
+        const ticketCount = document.getElementById("ticketCount");
+        const revenueTotal = document.getElementById("revenueTotal");
+
+        function safeText(value, fallback = "—") {
+            return value === null || value === undefined || value === ""
+                ? fallback
+                : String(value);
+        }
+
+        function getEventName(booking) {
+            const event = booking.event;
+
+            if (!event) {
+                return "Événement #" + safeText(booking.eventId);
+            }
+
+            return event.title
+                || event.name
+                || event.eventName
+                || event.artistName
+                || ("Événement #" + safeText(event.id));
+        }
+
+        function formatDate(value) {
+            if (!value) return "—";
+
+            const date = new Date(value);
+
+            if (Number.isNaN(date.getTime())) {
+                return safeText(value);
+            }
+
+            return date.toLocaleString("fr-FR", {
+                dateStyle: "medium",
+                timeStyle: "short"
+            });
+        }
+
+        function addCell(row, value) {
+            const cell = document.createElement("td");
+            cell.textContent = safeText(value);
+            row.appendChild(cell);
+        }
+
+        async function loadBookings() {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="9" class="message">
+                        Chargement des réservations...
+                    </td>
+                </tr>
+            `;
+
+            try {
+                const response = await fetch("/api/bookings");
+
+                if (!response.ok) {
+                    throw new Error("Erreur HTTP " + response.status);
+                }
+
+                const bookings = await response.json();
+
+                if (!Array.isArray(bookings)) {
+                    throw new Error("Réponse API invalide");
+                }
+
+                const totalTickets = bookings.reduce(
+                    (sum, booking) => sum + Number(booking.quantity || 0),
+                    0
+                );
+
+                const totalRevenue = bookings.reduce(
+                    (sum, booking) => sum + Number(booking.totalPrice || 0),
+                    0
+                );
+
+                count.textContent = bookings.length;
+                ticketCount.textContent = totalTickets;
+                revenueTotal.textContent = totalRevenue.toFixed(2) + " TND";
+
+                table.innerHTML = "";
+
+                if (bookings.length === 0) {
+                    table.innerHTML = `
+                        <tr>
+                            <td colspan="9" class="message">
+                                Aucune réservation pour le moment.
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                bookings.forEach(booking => {
+                    const row = document.createElement("tr");
+
+                    addCell(row, booking.id);
+                    addCell(row, booking.customerName);
+                    addCell(row, booking.email);
+                    addCell(row, getEventName(booking));
+                    addCell(row, booking.quantity);
+                    addCell(
+                        row,
+                        Number(booking.totalPrice || 0).toFixed(2) + " TND"
+                    );
+                    addCell(row, formatDate(booking.bookingDate));
+
+                    const statusCell = document.createElement("td");
+                    const status = document.createElement("span");
+
+                    status.className = "status";
+                    status.textContent = "Enregistrée";
+
+                    statusCell.appendChild(status);
+                    row.appendChild(statusCell);
+
+                    const actionCell = document.createElement("td");
+                    const deleteButton = document.createElement("button");
+
+                    deleteButton.textContent = "Supprimer";
+                    deleteButton.className = "delete-btn";
+                    deleteButton.type = "button";
+                    deleteButton.onclick = () => deleteBooking(booking.id);
+
+                    actionCell.appendChild(deleteButton);
+                    row.appendChild(actionCell);
+
+                    table.appendChild(row);
+                });
+
+                filterBookings();
+
+            } catch (error) {
+                count.textContent = "—";
+                ticketCount.textContent = "—";
+                revenueTotal.textContent = "—";
+
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="message error">
+                            Impossible de charger les réservations.
+                            Vérifiez que le serveur est démarré.
+                        </td>
+                    </tr>
+                `;
+
+                console.error(error);
+            }
+        }
+
+        function filterBookings() {
+            const search = document.getElementById("searchInput").value
+                .toLowerCase()
+                .trim();
+
+            const rows = document.querySelectorAll("#bookingsTable tr");
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(search) ? "" : "none";
+            });
+        }
+
+        async function deleteBooking(id) {
+            const confirmed = confirm(
+                "Tu veux vraiment supprimer cette réservation ?"
+            );
+
+            if (!confirmed) return;
+
+            try {
+                const response = await fetch(`/api/bookings/${id}`, {
+                    method: "DELETE"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Erreur HTTP " + response.status);
+                }
+
+                await loadBookings();
+                alert("Réservation supprimée.");
+
+            } catch (error) {
+                alert("Impossible de supprimer la réservation.");
+                console.error(error);
+            }
+        }
+
+        function exportBookingsCSV() {
+            const tableElement = document.querySelector("table");
+
+            if (!tableElement) {
+                alert("Aucune réservation à exporter.");
+                return;
+            }
+
+            const rows = Array.from(tableElement.querySelectorAll("tr"))
+                .filter(row => row.offsetParent !== null);
+
+            if (rows.length <= 1) {
+                alert("Aucune réservation à exporter.");
+                return;
+            }
+
+            const csv = rows.map(row => {
+                const cells = Array.from(row.querySelectorAll("th, td"));
+
+                // Exclure la dernière colonne « Action » du fichier CSV.
+                const cellsToExport = cells.slice(0, -1);
+
+                return cellsToExport
+                    .map(cell => `"${cell.innerText.trim().replace(/"/g, '""')}"`)
+                    .join(";");
+            }).join("\r\n");
+
+            const blob = new Blob(["\uFEFF" + csv], {
+                type: "text/csv;charset=utf-8;"
+            });
+
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "evently-reservations.csv";
+            link.click();
+
+            URL.revokeObjectURL(url);
+        }
+
+        loadBookings();
+    </script>
+</body>
+</html>

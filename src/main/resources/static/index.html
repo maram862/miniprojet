@@ -1,0 +1,747 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evently | Feel The Moment</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #100b14;
+  --surface: #1b1420;
+  --surface2: #241a2b;
+  --mauve: #a77bb8;
+  --purple: #70447f;
+  --light: #e9d8ef;
+  --white: #fff;
+  --muted: #aaa0b0;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  overflow-x:hidden;
+}
+
+a { text-decoration:none; color:inherit; }
+
+header {
+  height:85px;
+  padding:0 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#100b14ed;
+  border-bottom:1px solid #ffffff0c;
+  position:sticky;
+  top:0;
+  z-index:100;
+  backdrop-filter:blur(18px);
+}
+
+.logo {
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:-2px;
+}
+
+.logo span { color:var(--mauve); }
+
+nav { display:flex; gap:34px; }
+
+nav a {
+  font-size:13px;
+  color:#c0b6c6;
+  transition:.3s;
+}
+
+nav a:hover { color:#d9b6e8; }
+
+.login {
+  padding:12px 24px;
+  border:1px solid #a77bb866;
+  border-radius:30px;
+  font-size:13px;
+  transition:.3s;
+}
+
+.login:hover {
+  background:var(--mauve);
+  color:#160e1b;
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.signup {
+  background:var(--mauve);
+  color:#160e1b;
+  font-weight:700;
+}
+
+.signup:hover {
+  background:#c99bdb;
+}
+
+.hero {
+  min-height:600px;
+  margin:25px 4%;
+  border-radius:25px;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding:80px 8%;
+  background:
+    linear-gradient(90deg,#160d1ded 0%,#24132bc9 45%,#160d1d50 100%),
+    url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1800') center/cover;
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  right:-100px;
+  top:-160px;
+  background:#a45cbe;
+  filter:blur(150px);
+  opacity:.28;
+}
+
+.hero::after {
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  left:20%;
+  bottom:-250px;
+  background:#75418b;
+  filter:blur(120px);
+  opacity:.4;
+}
+
+.hero-content {
+  max-width:650px;
+  position:relative;
+  z-index:2;
+}
+
+.tag {
+  display:inline-block;
+  color:#e1c1eb;
+  background:#a77bb825;
+  border:1px solid #b88acb55;
+  border-radius:30px;
+  padding:10px 17px;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:28px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,7vw,83px);
+  line-height:1.08;
+  letter-spacing:-2px;
+  margin-bottom:23px;
+}
+
+.hero h1 span {
+  color:#c99bdb;
+  display:block;
+  font-style:italic;
+}
+
+.hero p {
+  color:#d0c4d4;
+  max-width:450px;
+  font-size:15px;
+  line-height:1.9;
+  margin-bottom:35px;
+}
+
+.hero-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:20px;
+  padding:16px 27px;
+  border-radius:8px;
+  background:linear-gradient(120deg,#b58ac4,#80518e);
+  color:white;
+  font-size:13px;
+  font-weight:700;
+  box-shadow:0 8px 30px #a77bb833;
+  transition:.3s;
+}
+
+.hero-btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 12px 35px #a77bb866;
+}
+
+.hero-note {
+  margin-top:55px;
+  display:flex;
+  gap:35px;
+  color:#d2c4d8;
+  font-size:12px;
+}
+
+.hero-note strong {
+  display:block;
+  color:white;
+  font-size:20px;
+  margin-bottom:5px;
+}
+
+.search-wrap {
+  position:relative;
+  z-index:5;
+  margin:-35px auto 90px;
+  width:85%;
+  max-width:900px;
+}
+
+.search {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  background:#211829;
+  border:1px solid #a77bb833;
+  padding:13px 15px 13px 24px;
+  border-radius:13px;
+  box-shadow:0 20px 60px #0008;
+}
+
+.search .search-icon {
+  color:#c99bdb;
+  font-size:20px;
+}
+
+.search input {
+  flex:1;
+  min-width:0;
+  border:none;
+  outline:none;
+  background:transparent;
+  color:white;
+  font-size:14px;
+}
+
+.search input::placeholder { color:#928598; }
+
+.search button {
+  border:0;
+  border-radius:8px;
+  background:#9d70ad;
+  color:white;
+  padding:14px 26px;
+  cursor:pointer;
+  font-weight:700;
+  transition:.3s;
+}
+
+.search button:hover { background:#b88bc9; }
+
+section.events {
+  padding:0 8% 100px;
+}
+
+.section-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:35px;
+}
+
+.eyebrow {
+  color:#bd8dcc;
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+.section-top h2 {
+  font-family:'Playfair Display',serif;
+  font-size:38px;
+}
+
+.section-top p {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:10px;
+}
+
+.see-all {
+  color:#d0a6df;
+  font-size:13px;
+  border-bottom:1px solid #a77bb866;
+  padding-bottom:6px;
+}
+
+.event-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.event-card {
+  background:var(--surface);
+  border:1px solid #ffffff12;
+  border-radius:15px;
+  overflow:hidden;
+  transition:.4s;
+}
+
+.event-card:hover {
+  transform:translateY(-9px);
+  border-color:#a77bb866;
+  box-shadow:0 20px 45px #0007;
+}
+
+.event-image {
+  height:270px;
+  position:relative;
+  background-size:cover;
+  background-position:center;
+  overflow:hidden;
+}
+
+.event-image::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#160d1be0,transparent 65%);
+}
+
+.elissa {
+  background-image:url('/images/elissa.jpg');
+}
+
+.nancy {
+  background-image:url('/images/nancy.webp');
+}
+
+.hamaki {
+  background-image:url('/images/hamaki.jpg');
+}
+
+.category {
+  position:absolute;
+  z-index:2;
+  top:17px;
+  left:17px;
+  background:#211629dd;
+  border:1px solid #c99bdb66;
+  color:#e7c9f0;
+  padding:8px 13px;
+  border-radius:30px;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.image-caption {
+  position:absolute;
+  z-index:2;
+  bottom:18px;
+  left:20px;
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+}
+
+.event-info { padding:22px; }
+
+.event-info h3 {
+  font-size:18px;
+  margin-bottom:17px;
+}
+
+.event-detail {
+  color:#aaa0b0;
+  font-size:12px;
+  margin-bottom:12px;
+}
+
+.event-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid #ffffff13;
+  margin-top:20px;
+  padding-top:18px;
+}
+
+.price {
+  font-weight:800;
+  color:#d7b0e5;
+  font-size:15px;
+}
+
+.price small {
+  display:block;
+  font-size:10px;
+  color:#95899c;
+  font-weight:400;
+  margin-top:4px;
+}
+
+.book {
+  background:#8d609d;
+  color:white;
+  padding:11px 17px;
+  border-radius:7px;
+  font-size:11px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.book:hover { background:#b18ac0; }
+
+.banner {
+  margin:0 8% 100px;
+  padding:55px 7%;
+  border-radius:18px;
+  background:
+    radial-gradient(circle at 85% 20%,#a77bb855,transparent 35%),
+    linear-gradient(120deg,#33213c,#1b1420);
+  border:1px solid #a77bb833;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+
+.banner h2 {
+  font-family:'Playfair Display',serif;
+  font-size:34px;
+  margin-bottom:12px;
+}
+
+.banner p {
+  color:#bdb0c4;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.banner a {
+  flex-shrink:0;
+  background:#f1e4f5;
+  color:#25182c;
+  padding:15px 25px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:800;
+}
+
+footer {
+  background:#0b080e;
+  border-top:1px solid #ffffff12;
+  padding:55px 8% 25px;
+}
+
+.footer-content {
+  display:flex;
+  justify-content:space-between;
+  gap:30px;
+  flex-wrap:wrap;
+  padding-bottom:40px;
+}
+
+.footer-brand p {
+  color:#988c9e;
+  font-size:12px;
+  margin-top:13px;
+}
+
+.footer-links {
+  display:flex;
+  gap:25px;
+  color:#b9adbf;
+  font-size:12px;
+}
+
+.footer-links a:hover { color:#d7b0e5; }
+
+.copyright {
+  border-top:1px solid #ffffff12;
+  padding-top:22px;
+  color:#786e7e;
+  font-size:11px;
+  text-align:center;
+}
+
+@media(max-width:850px) {
+  header { padding:0 5%; }
+  nav { gap:15px; }
+  .hero { padding:65px 7%; }
+  .event-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:600px) {
+  header { height:70px; }
+  nav { display:none; }
+  .header-actions { gap:7px; }
+  .header-actions .login { padding:9px 12px; font-size:11px; }
+  .hero {
+    min-height:550px;
+    margin:15px 3%;
+    padding:55px 7%;
+  }
+  .hero h1 { font-size:49px; }
+  .hero-note { gap:20px; }
+  .search-wrap { width:90%; }
+  .search { padding:10px; }
+  .search button { padding:12px; }
+  section.events { padding:0 5% 70px; }
+  .event-grid { grid-template-columns:1fr; }
+  .section-top h2 { font-size:30px; }
+  .banner {
+    margin:0 5% 70px;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .footer-links { flex-wrap:wrap; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">evently<span>.</span></a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#events">Discover</a>
+    <a href="#events">Concerts</a>
+    <a href="#about">About us</a>
+  </nav>
+
+  <div class="header-actions">
+    <a href="/login.html" class="login">Log in</a>
+    <a href="/signup.html" class="login signup">Sign up</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="tag">✦ THE ART OF EXPERIENCES</div>
+
+    <h1>
+      Moments that
+      <span>stay forever.</span>
+    </h1>
+
+    <p>
+      Discover extraordinary concerts, unforgettable
+      performances and experiences worth remembering.
+      Your next favorite moment starts here.
+    </p>
+
+    <a href="#events" class="hero-btn">
+      Explore experiences <span>↗</span>
+    </a>
+
+    <div class="hero-note">
+      <div><strong>01</strong>Discover</div>
+      <div><strong>02</strong>Experience</div>
+      <div><strong>03</strong>Remember</div>
+    </div>
+  </div>
+</section>
+
+<div class="search-wrap">
+  <div class="search">
+    <span class="search-icon">⌕</span>
+    <input id="searchInput" type="text"
+      placeholder="Search artists, concerts and events...">
+    <button onclick="searchEvents()">Search ↗</button>
+  </div>
+</div>
+
+<section class="events" id="events">
+  <div class="section-top">
+    <div>
+      <div class="eyebrow">CURATED FOR YOU</div>
+      <h2>Popular Events</h2>
+      <p>Big names. Beautiful moments. Unforgettable nights.</p>
+    </div>
+    <a href="#events" class="see-all">View all events ↗</a>
+  </div>
+
+  <div class="event-grid" id="eventGrid">
+
+    <article class="event-card">
+      <div class="event-image elissa">
+        <span class="category">✦ MUSIC / CONCERT</span>
+        <div class="image-caption">The Queen's Night</div>
+      </div>
+      <div class="event-info">
+        <h3>Elissa Live Concert</h3>
+        <p class="event-detail">⌖ Tunis, Tunisia</p>
+        <p class="event-detail">◷ Date to be announced</p>
+        <div class="event-bottom">
+          <span class="price">80 TND<small>Example price</small></span>
+          <a href="/event.html?id=1" class="book">View Details ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="event-card">
+      <div class="event-image nancy">
+        <span class="category">✦ MUSIC / CONCERT</span>
+        <div class="image-caption">A Night with Nancy</div>
+      </div>
+      <div class="event-info">
+        <h3>Nancy Ajram Live</h3>
+        <p class="event-detail">⌖ Tunis, Tunisia</p>
+        <p class="event-detail">◷ Date to be announced</p>
+        <div class="event-bottom">
+          <span class="price">100 TND<small>Example price</small></span>
+          <a href="/event.html?id=2" class="book">View Details ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="event-card">
+      <div class="event-image hamaki">
+        <span class="category">✦ MUSIC / CONCERT</span>
+        <div class="image-caption">Feel the Music</div>
+      </div>
+      <div class="event-info">
+        <h3>Mohamed Hamaki</h3>
+        <p class="event-detail">⌖ Tunis, Tunisia</p>
+        <p class="event-detail">◷ Date to be announced</p>
+        <div class="event-bottom">
+          <span class="price">90 TND<small>Example price</small></span>
+          <a href="/event.html?id=3" class="book">View Details ↗</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="banner">
+  <div>
+    <div class="eyebrow">YOUR NEXT MEMORY STARTS HERE</div>
+    <h2>Make tonight unforgettable.</h2>
+    <p>Find your people. Feel the music. Live the moment.</p>
+  </div>
+  <a href="#events">Discover events ↗</a>
+</section>
+
+<footer id="about">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="logo">evently<span>.</span></div>
+      <p>Discover. Experience. Remember.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="#events">Events</a>
+      <a href="#about">About</a>
+      <a href="/login.html">Log in</a>
+      <a href="/signup.html">Sign up</a>
+    </div>
+  </div>
+  <div class="copyright">
+    © 2026 Evently. All rights reserved.
+  </div>
+</footer>
+
+<script>
+function searchEvents() {
+  const value = document.getElementById('searchInput')
+    .value.toLowerCase().trim();
+
+  document.querySelectorAll('.event-card').forEach(card => {
+    card.style.display = card.innerText.toLowerCase()
+      .includes(value) ? '' : 'none';
+  });
+}
+
+document.getElementById('searchInput').addEventListener('input', searchEvents);
+</script>
+
+<script>
+async function loadEvents() {
+  const grid = document.getElementById('eventGrid');
+
+  try {
+    const response = await fetch('/api/events');
+
+    if (!response.ok) {
+      throw new Error('Failed to load events');
+    }
+
+    const events = await response.json();
+
+    grid.innerHTML = '';
+
+    events.forEach(event => {
+      const date = new Date(event.eventDate).toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      let image = '/images/elissa.jpg';
+
+      if (event.title.toLowerCase().includes('nancy')) {
+        image = '/images/nancy.webp';
+      } else if (event.title.toLowerCase().includes('hamaki')) {
+        image = '/images/hamaki.jpg';
+      }
+
+      const safeTitle = String(event.title).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const safeLocation = String(event.location || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      grid.innerHTML += `
+        <article class="event-card">
+          <div class="event-image"
+            style="background-image:url('${image}')">
+            <span class="category">✦ MUSIC / CONCERT</span>
+            <div class="image-caption">${safeTitle}</div>
+          </div>
+
+          <div class="event-info">
+            <h3>${safeTitle}</h3>
+            <p class="event-detail">⌖ ${safeLocation}</p>
+            <p class="event-detail">◷ ${date}</p>
+
+            <div class="event-bottom">
+              <span class="price">
+                ${event.price} TND
+                <small>Ticket price</small>
+              </span>
+              <a href="/event.html?id=${event.id}" class="book">View Details ↗</a>
+            </div>
+          </div>
+        </article>
+      `;
+    });
+
+    searchEvents();
+
+  } catch (error) {
+    grid.innerHTML = '<p>Unable to load events. Please try again.</p>';
+    console.error(error);
+  }
+}
+
+loadEvents();
+</script>
+</body>
+</html>
